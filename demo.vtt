@@ -1,0 +1,113 @@
+WEBVTT
+
+1
+00:00:00.200 --> 00:00:02.960 line:8%
+What happens if we take away one vote?
+
+2
+00:00:03.310 --> 00:00:06.420 line:8%
+In QUORUM, five signals vote
+on a fictional stock.
+
+3
+00:00:06.620 --> 00:00:07.920 line:8%
+Three say buy.
+
+4
+00:00:08.450 --> 00:00:11.720 line:8%
+But the simulation waits until
+the next day's close.
+
+5
+00:00:12.750 --> 00:00:14.950 line:8%
+Now, let's mute the trend signal.
+
+6
+00:00:15.160 --> 00:00:17.720 line:8%
+With just two votes, we stay out.
+
+7
+00:00:18.450 --> 00:00:23.320 line:8%
+Over three years, that one change
+flips 205 decisions.
+
+8
+00:00:24.000 --> 00:00:25.460 line:8%
+Here's what surprised us.
+
+9
+00:00:25.660 --> 00:00:29.420 line:8%
+Removing any of the other four signals
+improved the result.
+
+10
+00:00:29.780 --> 00:00:34.620 line:8%
+With all five, the simulation
+gained 1.27%.
+
+11
+00:00:35.150 --> 00:00:37.180 line:8%
+And when we doubled the fees,
+
+12
+00:00:37.280 --> 00:00:39.960 line:8%
+we actually end up with a loss.
+
+13
+00:00:40.700 --> 00:00:43.590 line:8%
+Five positions lost more than 2%.
+
+14
+00:00:44.040 --> 00:00:45.360 line:8%
+How did that happen?
+
+15
+00:00:45.830 --> 00:00:48.790 line:8%
+Let's open February of 2024
+
+16
+00:00:48.950 --> 00:00:50.410 line:8%
+and look at the worst one.
+
+17
+00:00:50.880 --> 00:00:52.460 line:8%
+Four votes said exit.
+
+18
+00:00:52.700 --> 00:00:56.220 line:8%
+By the next close, the loss was 3.43%.
+
+19
+00:00:56.760 --> 00:00:58.540 line:8%
+We ran the same test again,
+
+20
+00:00:58.610 --> 00:01:01.590 line:8%
+this time on 200 simulated price histories.
+
+21
+00:01:02.120 --> 00:01:04.860 line:8%
+The 5% halt never triggered
+in the original.
+
+22
+00:01:05.099 --> 00:01:07.190 line:8%
+Here, it triggered 48 times.
+
+23
+00:01:07.760 --> 00:01:11.540 line:8%
+You can trace each decision
+back to the daily record.
+
+24
+00:01:11.870 --> 00:01:15.990 line:8%
+A vote can change a decision
+without making it better.
+
+25
+00:01:16.720 --> 00:01:18.680 line:8%
+That's QUORUM by QuantumX.
+
+26
+00:01:18.780 --> 00:01:20.610 line:8%
+Thanks for watching.
