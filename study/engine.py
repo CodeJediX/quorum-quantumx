@@ -16,9 +16,9 @@ PERIODS = {
 }
 
 
-def archive():
+def archive(seed=SEED):
     """One synthetic equity, weekdays including holidays. No downloaded observations."""
-    rng = Random(SEED)
+    rng = Random(seed)
     price = 100.0
     rows = []
     day = date(2015, 8, 3)
