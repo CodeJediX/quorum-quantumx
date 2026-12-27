@@ -1,11 +1,11 @@
 {
   "name": "quorum-quantumx",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "private": true,
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc --noEmit && vite build --base=./",
+    "build": "tsc --noEmit && vite build --base=./ && node scripts/pack.mjs",
     "preview": "vite preview",
     "test": "python -m unittest discover -s tests",
     "study": "python -m study.run --check"

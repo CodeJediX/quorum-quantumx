@@ -77,7 +77,7 @@ def pct(x):
 
 
 start("report")
-head("What did the five votes add?", "FINAL TEST    /    2023 - 2025", "01   /   03")
+head("What did the five votes add?", "FINAL TEST    /    2023 - 2025", "01   /   04")
 para(
     137,
     "Lumen Systems is a fictional equity. This study used 783 simulated weekdays. The five-vote account ended above cash and below buy and hold. Doubling assumed costs erased its gain.",
@@ -131,7 +131,7 @@ end = para(
 )
 assert end < 798
 pdf.showPage()
-head("What happened each month?", "FINAL TEST    /    2023 - 2025", "02   /   03")
+head("What happened each month?", "FINAL TEST    /    2023 - 2025", "02   /   04")
 para(
     137,
     "Net units include modeled costs and changes in open positions. The target is 0.50% per month. A plus sign in the last column of each year marks a month that met the target.",
@@ -189,7 +189,7 @@ para(
     "All units are fictional. Annual returns use each year’s opening balance. Monthly changes sum to the total change in account value before rounding. The last position is closed on the scheduled final date. Download the study CSV from Performance for all trades and the daily ledger from Audit trail for individual fees and decisions.",
 )
 pdf.showPage()
-head("Did each factor help?", "FINAL TEST    /    2023 - 2025", "03   /   03")
+head("Did each factor help?", "FINAL TEST    /    2023 - 2025", "03   /   04")
 para(
     138,
     "Each comparison neutralizes one vote for the entire period while keeping the three-vote requirement. Differences are full return minus muted return in percentage points. Changes count days with a different recorded action, including downstream position changes.",
@@ -231,6 +231,63 @@ end = para(
     "The comparison excludes dividends, taxes, real-world liquidity, intraday execution and market impact. This single generated path cannot establish performance on real stocks. All figures describe the fixed synthetic exercise.",
 )
 assert end < 796
+
+pdf.showPage()
+head(
+    "How much did one history matter?", "FOLLOW-UP    /    200 HISTORIES", "04   /   04"
+)
+para(
+    137,
+    "After reviewing the original result, we repeated the fixed rules on 200 additional synthetic histories. We used every seed from 27122027 through 27122226. The original sample is excluded. Each replay covers the same 783 simulated weekdays.",
+)
+from statistics import median, quantiles
+
+extra = json.loads((OUT / "replications.json").read_text(encoding="utf8"))
+section(207, "Variation across artificial histories")
+stats = []
+for key, label, ref in [
+    ("rate", "Net return", base["rate"]),
+    ("double", "Double cost", s["experiments"][5]["rate"]),
+    ("drawdown", "Worst drawdown", base["drawdown"]),
+]:
+    vals = [r[key] for r in extra]
+    deciles = quantiles(vals, n=10, method="inclusive")
+    stats.append(
+        [label, pct(ref), pct(deciles[0]), pct(median(vals)), pct(deciles[-1])]
+    )
+table(
+    226,
+    ["Measure", "Original", "10th percentile", "Median", "90th percentile"],
+    stats,
+    [46, 222, 339, 420, 544],
+    25,
+)
+para(
+    352,
+    "The account finished above cash in 147 histories. Doubling the assumed costs reduced that count to 118. The 5% account halt activated in 48 histories. It never activated in the original test. The original sample alone concealed how frequently this rule could matter in the model.",
+)
+section(427, "Full run versus the same history with one vote removed")
+for j, label in enumerate(
+    ["Trend", "Momentum", "Volume", "Close location", "Recovery"]
+):
+    hits = sum(r["rate"] > r["muted"][j] for r in extra)
+    y = 450 + 27 * j
+    text(39, y + 9, label, 10, B)
+    rect(151, y, 318, 11, pale)
+    rect(151, y, 318 * hits / len(extra), 11, purple)
+    rect(310, y - 2, 1, 15, ink)
+    text(548, y + 9, f"{hits} / 200", 10, B, ink, True)
+para(
+    597,
+    "The center line marks 100 histories. Each bar counts cases where the complete rule set beat the version without that vote. For example, removing trend hurt the result in 130 histories. Changing the number of active votes changes trading frequency, costs and exposure.",
+)
+section(668, "What this exercise can and cannot establish")
+end = para(
+    692,
+    "These are follow-up comparisons using a common generator with new random shocks. Drift, volatility cycles and the artificial relationship between volume and shocks are shared. The 10th and 90th percentiles describe the outcomes in these simulations. They do not estimate the chance of a real-world gain or loss. The Evidence tab provides a CSV of all 200 results.",
+)
+assert end < 799
+
 pdf.save()
 start("design")
 head("Five votes, one recorded decision", "DESIGN    /    AI LOG", "01   /   01")
@@ -254,7 +311,7 @@ y = para(
 )
 y = para(
     y + 5,
-    "Python creates the fictional history and computes the ledger. React and TypeScript display fixed evidence. The 2023-2025 test followed development and validation. A 1.27% total return became a 0.42% loss at double cost. One simulated path offers no evidence of real-world profitability.",
+    "Python creates the fictional history and computes the ledger. React and TypeScript display fixed evidence. The 2023-2025 test followed development and validation. A 1.27% total return became a 0.42% loss at double cost. A later exercise used 200 more simulated paths with the same rules. Neither exercise establishes real-world performance.",
 )
 section(y + 13, "Scope and omissions")
 y = para(
@@ -268,8 +325,7 @@ y = para(
 )
 end = para(
     y + 5,
-    "An early mobile chart squeezed the labels. The chart now sizes its coordinate system to the panel. The original Streamlit plan was replaced by a static viewer with a reproducible Python study. Automated checks cover timing, fees and cash reconciliation. No independent human validation is claimed.",
+    "An early mobile chart squeezed the labels. The chart now sizes its coordinate system to the panel. The original Streamlit plan was replaced by a static viewer with a reproducible Python study. Codex also built the follow-up simulations and the timeline. Automated checks cover timing, fees and cash reconciliation. No independent human validation is claimed.",
 )
 assert end < 803, end
 pdf.save()
-

@@ -23,6 +23,7 @@ import {
   tone,
 } from "./data";
 import Chart from "./Chart";
+import { Calendar, Reconcile, worst } from "./Inspect";
 export function Log({
   rows,
   choose,
@@ -252,7 +253,17 @@ export function Lab({
     </>
   );
 }
-export function Performance({ s, small }: { s: Study; small: boolean }) {
+export function Performance({
+  s,
+  small,
+  inspect,
+  replay,
+}: {
+  s: Study;
+  small: boolean;
+  inspect: (t: Study["trades"][number]) => void;
+  replay: (day: Day) => void;
+}) {
   const [mode, setMode] = useState(0),
     [list, setList] = useState(0);
   const b = s.summary,
@@ -327,7 +338,12 @@ export function Performance({ s, small }: { s: Study; small: boolean }) {
         </p>
       </section>
       <section className="panel block">
-        <h2>Risk and cost checks</h2>
+        <div className="row">
+          <h2>Risk and cost checks</h2>
+          <button className="text" onClick={() => inspect(worst(s))}>
+            Investigate worst loss <ArrowRight />
+          </button>
+        </div>
         <Metrics
           items={[
             ["Total fees", num(b.fees), "Simulation units"],
@@ -346,6 +362,7 @@ export function Performance({ s, small }: { s: Study; small: boolean }) {
           thresholds do not cap realized losses.
         </p>
       </section>
+      <Calendar s={s} inspect={inspect} replay={replay} />
       <section className="panel block">
         <div className="row">
           <div className="switch">
@@ -397,8 +414,12 @@ export function Performance({ s, small }: { s: Study; small: boolean }) {
               </thead>
               <tbody>
                 {s.trades.map((t) => (
-                  <tr key={t.entry}>
-                    <td>{t.entry}</td>
+                  <tr key={t.entry} onClick={() => inspect(t)}>
+                    <td>
+                      <button className="text">
+                        {t.entry} <ArrowRight />
+                      </button>
+                    </td>
                     <td>{t.exit}</td>
                     <td>{t.duration}</td>
                     <td>{num(t.net)}</td>
@@ -486,6 +507,7 @@ export function Audit({ s, open }: { s: Study; open: (d: Day) => void }) {
           </div>
         </div>
       </section>
+      <Reconcile s={s} />
       <section className="panel block">
         <h2>Evidence and provenance</h2>
         <p>

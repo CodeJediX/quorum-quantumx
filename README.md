@@ -2,11 +2,21 @@
 
 **Five votes. One decision. Every reason on record.**
 
-[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the 59-second demo](docs/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
+[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the 80-second demo](docs/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
 
 ![QUORUM decision replay on a simulated December session](docs/replay.png)
 
 QUORUM is a classroom experiment for Dumroo Problem 1. It follows a single fictional stock over a fixed synthetic US market calendar. A Python study computes every result offline. A React and TypeScript viewer lets you question the results without changing the original run. There are no accounts, real securities, order connections or live prices.
+
+## New in 2.0
+
+- [Inspect the worst loss](https://codejedix.github.io/quorum-quantumx/#view=replay&p=final&d=2024-02-15&trade=2024-02-15). The exit vote came first. A price change before settlement pushed the net position loss to 3.43%. Select any step to replay that date.
+- [Explore monthly returns](https://codejedix.github.io/quorum-quantumx/#view=performance&p=final). Pick a calendar cell to see the month’s account change and each position closed within it.
+- [Compare 200 extra histories](https://codejedix.github.io/quorum-quantumx/#view=evidence&p=final). Switch the histogram between net return, double cost and drawdown. Select an interval for an exact count or download the paired results.
+- [Verify the ledger](https://codejedix.github.io/quorum-quantumx/#view=audit&p=final). The browser checks position values, cash, final balances, fees, fill timing and monthly totals.
+- Watch the captioned walkthrough from the guide or footer. The offline bundle includes the video, both PDFs, all data and fonts.
+
+![Results for 200 additional synthetic histories](docs/evidence.png)
 
 ## Start with the deciding vote
 
@@ -62,6 +72,14 @@ Signals use only completed sessions and settle at the following close. Entries u
 The full synthetic test gained **1.27%** over three years. Buy and hold gained **12.93%**. Only **8 of 36** months reached the 0.5% target. There were **26 wins in 67** closed positions. Peak-to-trough decline was **3.78%**. Five positions lost more than 2%. Double costs reduced the return to **−0.42%**.
 
 Removing trend reduced the result. Removing any one of the other four factors improved it on this path. We keep all five in the frozen report. This is a single synthetic sample, with no taxes, intraday execution, liquidity constraints, dividends or market impact. The results do not establish real-market performance.
+
+## Follow-up experiment
+
+The original 2023–25 result and both earlier archives are unchanged. The follow-up is exploratory and was designed after reviewing the held-out period. [The protocol](https://github.com/CodeJediX/quorum-quantumx/commit/bd64ade) uses every seed from 27122027 to 27122226, excluding the original seed. Each history uses the same weekday calendar, drift, volatility cycle and artificial activity process. Only random draws change. No histories were removed.
+
+The median net return was 3.31%. The 10th and 90th percentiles were −2.52% and +11.18%. The 5% account halt activated in 48 of 200 histories. Positive outcomes fell from 147 to 118 at double cost. The counts describe this generator only.
+
+Run `python -m study.replications --check` to verify the full follow-up against [the included results](public/replications.json). The study uses the same three-vote threshold for every omission and compares matched runs. Each row contains both net returns, worst drawdown, account halt status, number of trades, target months, buy-and-hold return and the five muted returns in the order shown in the app.
 
 ## Code map
 

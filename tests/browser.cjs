@@ -10,6 +10,8 @@ const types = {
   json: "application/json",
   woff2: "font/woff2",
   svg: "image/svg+xml",
+  mp4: "video/mp4",
+  gz: "application/gzip",
   pdf: "application/pdf",
 };
 const server = createServer((req, res) => {
@@ -43,8 +45,8 @@ async function main() {
       console.log(e);
       errors.push(e.message);
     });
-    p.setDefaultTimeout(10000);
-    await p.goto(base, { timeout: 45000 });
+    p.setDefaultTimeout(remote ? 55000 : 10000);
+    await p.goto(base, { timeout: 90000 });
     await p.locator(".decision").waitFor();
     await p.evaluate(() => document.fonts.ready);
     const shot = async (name, fullPage = false) => {
@@ -69,6 +71,13 @@ async function main() {
         "Page overflows",
       );
     await validate();
+    await p.locator(".shortcuts button").nth(1).click();
+    await p.locator(".trace").waitFor();
+    await validate();
+    await shot("trace-mobile");
+    await click("Previous");
+    await click("Next");
+    await click("Close timeline");
     await click("Run flip test");
     await p.locator(".lab").waitFor();
     assert((await p.locator(".lab strong").innerText()).includes("STAY OUT"));
@@ -90,6 +99,8 @@ async function main() {
     await click("Double cost");
     await shot("costs");
     await click("Drawdown");
+    await p.locator(".heatmap button").first().click();
+    await shot("calendar", true);
     await click("Closed trades");
     assert.equal(await p.locator("tbody tr").count(), 67);
     async function download(button, pattern) {
@@ -100,9 +111,22 @@ async function main() {
       assert((await file.createReadStream()) !== null);
     }
     await download("Report CSV", /study.csv/);
+    await p.locator("tbody button").first().click();
+    await p.locator(".trace").waitFor();
+    await p.reload();
+    await p.locator(".trace").waitFor();
+    await click("Replay entry");
+    await click("Evidence");
+    await p.locator(".histogram").waitFor();
+    await shot("evidence");
+    await p.locator(".histogram button").first().click();
+    await click("Double cost");
+    await click("Drawdown");
+    await download("200 runs CSV", /replications.csv/);
     await click("Audit trail");
     await p.getByLabel("Filter date").fill("2025-12-04");
     assert.equal(await p.locator("tbody tr").count(), 1);
+    assert.equal(await p.locator(".checkline .mint").count(), 6);
     await shot("audit");
     await download("Ledger CSV", /ledger.csv/);
     await p.locator("tbody button").first().click();
@@ -113,6 +137,14 @@ async function main() {
     await click("Play replay");
     await p.waitForTimeout(1300);
     await click("Pause replay");
+    await click("Watch demo");
+    await p.waitForFunction(
+      () => document.querySelector("video")?.readyState >= 1,
+      null,
+      { timeout: 60000 },
+    );
+    assert(await p.locator("video").evaluate((v) => v.duration > 75));
+    await click("Close guide");
     await click("Study guide");
     await click("Show a deciding vote");
     await p.getByLabel("Study period").selectOption("validation");
@@ -124,11 +156,16 @@ async function main() {
         "Factor lab",
         "Performance",
         "Audit trail",
+        "Evidence",
       ]) {
         await click(name);
+        if (name === "Evidence") await p.locator(".histogram").waitFor();
+        if (width === 375 && name === "Evidence")
+          await shot("evidence-phone", true);
         await validate();
       }
     }
+    await click("Replay");
     await p.getByLabel("Study period").selectOption("development");
     await p.waitForURL(/p=development/);
     for (const f of ["design.pdf", "report.pdf"]) {
@@ -136,7 +173,8 @@ async function main() {
       assert.equal(response.status(), 200);
       assert.equal((await response.body()).subarray(0, 4).toString(), "%PDF");
     }
-    console.log(await p.title());
+    assert(!(await p.locator("body").innerText()).match(/[ÂÃ]/));
+    console.log("Browser tests passed:", await p.title());
     assert.deepEqual(errors, []);
   } finally {
     await browser.close();

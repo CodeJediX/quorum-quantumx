@@ -36,6 +36,7 @@ import {
   Link2,
 } from "lucide-react";
 import {
+  Day,
   Study,
   Period,
   periods,
@@ -50,24 +51,39 @@ import {
 } from "./data";
 import Chart from "./Chart";
 import { Lab, Performance, Audit, Log } from "./Screens";
+import { Evidence } from "./Evidence";
+import { getStudy } from "./loader";
+import { Trace, worst } from "./Inspect";
+import { ChartColumnIncreasing, Route, ShieldAlert } from "lucide-react";
 import "./style.css";
+import "./research.css";
 
 const sections = [
   "Decision replay",
   "Factor lab",
   "Performance",
   "Audit trail",
+  "Evidence",
 ];
-const paths = ["replay", "lab", "performance", "audit"];
-const icons = [ChartNoAxesCombined, FlaskConical, ChartSpline, ScrollText];
+const paths = ["replay", "lab", "performance", "audit", "evidence"];
+const icons = [
+  ChartNoAxesCombined,
+  FlaskConical,
+  ChartSpline,
+  ScrollText,
+  ChartColumnIncreasing,
+];
 const symbols = [TrendingUp, Activity, ChartColumn, ScanLine, RotateCcw];
 const initial = new URLSearchParams(location.hash.slice(1));
 function App() {
   const [period, setPeriod] = useState<Period>(
-    Object.hasOwn(periods, initial.get("p") || "")
-      ? (initial.get("p") as Period)
-      : "final",
+    initial.get("view") === "evidence"
+      ? "final"
+      : Object.hasOwn(periods, initial.get("p") || "")
+        ? (initial.get("p") as Period)
+        : "final",
   );
+  const [tradeId, trace] = useState(initial.get("trade") ?? "");
   const [study, setStudy] = useState<Study>();
   const [error, setError] = useState(false);
   const [i, seek] = useState(0),
@@ -94,11 +110,7 @@ function App() {
     let canceled = false;
     setError(false);
     setStudy(undefined);
-    fetch("./" + period + ".json")
-      .then((res) => {
-        if (!res.ok) throw Error();
-        return res.json();
-      })
+    getStudy(period)
       .then((s: Study) => {
         if (canceled) return;
         const saved = s.daily.findIndex((d) => d.date === initial.get("d"));
@@ -130,6 +142,8 @@ function App() {
   }
   function navigate(n: number) {
     run(false);
+    if (n === 4) setPeriod("final");
+    trace("");
     go(n);
     window.scrollTo(0, 0);
   }
@@ -147,7 +161,7 @@ function App() {
     return () => clearTimeout(id);
   }, [i, last, play, speed]);
   useEffect(() => {
-    if (!study) return;
+    if (!study || study.period !== period) return;
     history.replaceState(
       null,
       "",
@@ -157,11 +171,13 @@ function App() {
         period +
         "&d=" +
         study.daily[i].date +
-        (page === 1 ? "&mute=" + encodeURIComponent(factors[mute]) : ""),
+        (page === 1 ? "&mute=" + encodeURIComponent(factors[mute]) : "") +
+        (tradeId ? "&trade=" + tradeId : ""),
     );
     document.title = sections[page] + " · QUORUM";
     const fn = (e: KeyboardEvent) => {
       if (
+        tradeId ||
         page !== 0 ||
         help !== -2 ||
         e.altKey ||
@@ -175,7 +191,7 @@ function App() {
     };
     window.addEventListener("keydown", fn);
     return () => window.removeEventListener("keydown", fn);
-  }, [i, study, page, help, mute]);
+  }, [i, study, page, help, mute, tradeId, period]);
   if (error)
     return (
       <main>
@@ -183,12 +199,22 @@ function App() {
         <button onClick={() => location.reload()}>Retry</button>
       </main>
     );
-  if (!study)
+  if (!study || study.period !== period)
     return (
-      <main className="loading">
-        <img src="./quorum.svg" width="58" alt="Loading QUORUM" />
+      <main className="loading" role="status">
+        <img src="./quorum.svg" width="58" alt="" />
+        <span>Loading the {period} study…</span>
       </main>
     );
+  const activeTrade = study.trades.find((t) => t.entry === tradeId);
+  function inspect(t: Study["trades"][number]) {
+    run(false);
+    trace(t.entry);
+  }
+  const replay = (day: Day) => {
+    jump(study!.daily.indexOf(day));
+    navigate(0);
+  };
   const rows = study.daily,
     d = rows[i],
     offset = Math.max(0, i - range + 1);
@@ -261,6 +287,11 @@ function App() {
       </button>
     </div>
   );
+  const linked = study.trades.find(
+    (t) =>
+      (t.entry === rows[i + 1]?.date && d.action === "BUY") ||
+      (t.entry <= d.date && t.exit >= d.date),
+  );
   return (
     <>
       <header>
@@ -316,38 +347,46 @@ function App() {
                   "Mute one vote. Compare the selected decision and the full simulation.",
                   "Inspect results after simulated costs, including missed targets.",
                   "Trace each decision to its inputs, costs and outcome.",
+                  "How much did the outcome depend on one synthetic history?",
                 ][page]
               }
             </p>
           </div>
-          <div className="controls">
-            <label className="control picker">
-              <Layers />
-              <select
-                aria-label="Study period"
-                value={period}
-                onChange={(e) => {
-                  run(false);
-                  setPeriod(e.target.value as Period);
-                }}
-              >
-                {Object.entries(periods).map(([id, text]) => (
-                  <option key={id} value={id}>
-                    {text}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown />
-            </label>
-            {page < 2 ? (
-              dateControl
-            ) : (
-              <button className="control" onClick={() => exportLog(study)}>
-                <Download />
-                Ledger CSV
-              </button>
-            )}
-          </div>
+          {page === 4 ? (
+            <span className="studyLabel">
+              200 additional histories · 2023–25
+            </span>
+          ) : (
+            <div className="controls">
+              <label className="control picker">
+                <Layers />
+                <select
+                  aria-label="Study period"
+                  value={period}
+                  onChange={(e) => {
+                    run(false);
+                    trace("");
+                    setPeriod(e.target.value as Period);
+                  }}
+                >
+                  {Object.entries(periods).map(([id, text]) => (
+                    <option key={id} value={id}>
+                      {text}
+                    </option>
+                  ))}
+                </select>
+                <ChevronDown />
+              </label>
+              {page < 2 ? (
+                dateControl
+              ) : (
+                <button className="control" onClick={() => exportLog(study)}>
+                  <Download />
+                  Ledger CSV
+                </button>
+              )}
+            </div>
+          )}
         </div>
         {page === 0 && (
           <>
@@ -543,6 +582,37 @@ function App() {
                 </button>
               </section>
             </div>
+            <div className="shortcuts">
+              <button onClick={() => (linked ? inspect(linked) : event(1))}>
+                <Route />
+                <div>
+                  {linked ? "Trace this position" : "Next decision"}
+                  <small>
+                    {linked
+                      ? "From vote to final outcome"
+                      : "Skip unchanged sessions"}
+                  </small>
+                </div>
+                <ArrowRight />
+              </button>
+              <button onClick={() => inspect(worst(study))}>
+                <ShieldAlert />
+                <div>
+                  Investigate worst loss
+                  <small>
+                    {pct(worst(study).pct)} · {dateText(worst(study).exit)}
+                  </small>
+                </div>
+                <ArrowRight />
+              </button>
+              <button onClick={() => navigate(4)}>
+                <ChartColumnIncreasing />
+                <div>
+                  Compare 200 histories<small>Test how results vary</small>
+                </div>
+                <ArrowRight />
+              </button>
+            </div>
             <section className="panel recent">
               <div className="row">
                 <h2>
@@ -570,7 +640,14 @@ function App() {
             small={small}
           />
         )}
-        {page === 2 && <Performance s={study} small={small} />}
+        {page === 2 && (
+          <Performance
+            s={study}
+            small={small}
+            inspect={inspect}
+            replay={replay}
+          />
+        )}
         {page === 3 && (
           <Audit
             s={study}
@@ -580,12 +657,26 @@ function App() {
             }}
           />
         )}
+        {page === 4 && <Evidence study={study} />}
+        {activeTrade && (
+          <Trace
+            trade={activeTrade}
+            s={study}
+            close={() => trace("")}
+            choose={inspect}
+            replay={replay}
+          />
+        )}
         <footer>
           <span>
-            QUANTUMX &nbsp; / &nbsp; Fictional data · Educational simulation
+            QUANTUMX 2.0 &nbsp; / &nbsp; Fictional data · Educational simulation
             only
           </span>
           <div>
+            <button onClick={() => show(5)}>
+              <Play />
+              Watch demo
+            </button>
             <button onClick={() => show(-1)}>
               <BookOpen />
               Guide
@@ -607,14 +698,45 @@ function App() {
           </div>
         </footer>
       </main>
-      <dialog ref={dialog} onClose={() => setHelp(-2)}>
+      <dialog
+        ref={dialog}
+        className={help === 5 ? "movie" : ""}
+        onClose={() => setHelp(-2)}
+      >
         <div className="row">
-          <h2>{help >= 0 ? factors[help] : "A guide to QUORUM"}</h2>
+          <h2>
+            {help === 5
+              ? "QUORUM walkthrough"
+              : help >= 0
+                ? factors[help]
+                : "A guide to QUORUM"}
+          </h2>
           <button aria-label="Close guide" onClick={() => setHelp(-2)}>
             <X />
           </button>
         </div>
-        {help >= 0 ? (
+        {help === 5 ? (
+          <>
+            <video
+              autoPlay
+              controls
+              muted
+              playsInline
+              src={import.meta.env.DEV ? "./docs/demo.mp4" : "./demo.mp4"}
+              aria-label="Captioned app walkthrough"
+            ></video>
+            <p>
+              Silent, captioned walkthrough ·{" "}
+              <a
+                className="text"
+                href={import.meta.env.DEV ? "./docs/demo.mp4" : "./demo.mp4"}
+                download
+              >
+                Download MP4
+              </a>
+            </p>
+          </>
+        ) : help >= 0 ? (
           <>
             <p>{rules[help]}</p>
             <p>
@@ -657,6 +779,10 @@ function App() {
               every session. No actual securities, orders or live data are
               involved.
             </p>
+            <button className="text movieLink" onClick={() => setHelp(5)}>
+              <Play />
+              Watch the captioned walkthrough
+            </button>
             <button className="primary" onClick={example}>
               <Clock3 />
               Show a deciding vote <ArrowRight />
