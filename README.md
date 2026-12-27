@@ -2,7 +2,7 @@
 
 **Five votes. One decision. Every reason on record.**
 
-[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
+[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the 59-second demo](docs/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
 
 ![QUORUM decision replay on a simulated December session](docs/replay.png)
 
@@ -15,6 +15,10 @@ QUORUM is a classroom experiment for Dumroo Problem 1. It follows a single ficti
 3. Scroll down for the full-period experiment. Removing a vote also changes later positions, turnover and fees. Try muting volume for a different result.
 4. Open **Performance**, select **Double cost**, then inspect the months that missed the target.
 5. Filter **Audit trail** by date. Select a row to replay it or export the full CSV.
+
+## Run the offline bundle
+
+Download the [complete release](https://github.com/CodeJediX/quorum-quantumx/releases/latest/download/QUORUM-QuantumX.zip), extract it and run `python offline.py` inside the extracted QUORUM folder. The bundled viewer needs only Python 3.11 and a browser. It serves local files on loopback and opens a browser tab. Stop it with Ctrl+C.
 
 ## Reproduce locally
 
@@ -49,7 +53,7 @@ The fictional Lumen Systems series starts in August 2015. Each weekday is a sess
 | Validation | 2021–22 | Checks before the final run |
 | Final test | 2023–25 | Fixed rules and comparisons, 783 observations |
 
-The generator and rules were frozen before viewing final results. The [initial study commit](../../commit/6d527b3) records that specification. Each evaluation begins with 10,000 units in cash. The five votes are trend, momentum, volume, close location and recovery. See [the rule definitions](study/engine.py) or click a factor in the app. Three votes in the same direction are required. While holding, a lack of exit triggers means HOLD. In cash, a lack of entry support means STAY OUT.
+The generator and rules were frozen before viewing final results. The [initial study commit](https://github.com/CodeJediX/quorum-quantumx/commit/6d527b3) records that specification. Each evaluation begins with 10,000 units in cash. The five votes are trend, momentum, volume, close location and recovery. See [the rule definitions](study/engine.py) or click a factor in the app. Three votes in the same direction are required. While holding, a lack of exit triggers means HOLD. In cash, a lack of entry support means STAY OUT.
 
 Signals use only completed sessions and settle at the following close. Entries use 25% of cash including cost. One position maximum. Simulated cost is 0.05% each way. Time exits trigger after ten sessions. A 2% position loss or 5% account drawdown triggers an exit. The account halt prevents re-entry. These thresholds can be exceeded before settlement. The last session liquidates any remaining position by prior agreement. Buy and hold invests all capital at the first close and pays both fees. Its exposure differs from QUORUM's.
 
