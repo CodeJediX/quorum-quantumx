@@ -321,7 +321,7 @@ y = para(
 section(y + 13, "AI use and corrections")
 y = para(
     y + 32,
-    "OpenAI Codex proposed the name and factors, wrote the Python simulator, frontend, tests, documentation and demo materials, and assisted with deployment. Its proposed demo assumed recovery would supply the deciding vote. No final-period BUY depended on that vote alone. The example was corrected to use the observed trend vote on 4 December 2025.",
+    "OpenAI Codex proposed the name and factors, wrote the Python simulator, frontend, tests, documentation and demo materials, and assisted with deployment. OpenAI Sound generated the narration. The proposed demo assumed recovery would supply the deciding vote. No final-period BUY depended on that vote alone. The example was corrected to use the observed trend vote on 4 December 2025.",
 )
 end = para(
     y + 5,

@@ -11,6 +11,7 @@ const types = {
   woff2: "font/woff2",
   svg: "image/svg+xml",
   mp4: "video/mp4",
+  vtt: "text/vtt",
   gz: "application/gzip",
   pdf: "application/pdf",
 };
@@ -158,7 +159,15 @@ async function main() {
       null,
       { timeout: 60000 },
     );
-    assert(await p.locator("video").evaluate((v) => v.duration > 75));
+    const player = p.locator("video");
+    assert(await player.evaluate((v) => v.duration > 80 && !v.muted));
+    await player.evaluate((v) => {
+      v.querySelector("track").track.mode = "showing";
+    });
+    await p.waitForFunction(() => {
+      const v = document.querySelector("video");
+      return v.currentTime > 0.2 && v.querySelector("track").track.cues?.length >= 25;
+    }, null, { timeout: 30000 });
     await click("Close guide");
     await click("Study guide");
     await click("Show a deciding vote");

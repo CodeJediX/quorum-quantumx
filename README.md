@@ -4,7 +4,7 @@
 
 **Five votes. One decision. Every reason on record.**
 
-[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the 80-second demo](docs/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
+[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the narrated demo](https://codejedix.github.io/quorum-quantumx/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
 
 ![QUORUM decision replay on a simulated December session](docs/replay.png)
 
@@ -24,7 +24,7 @@ The original SVG geometry is in [scripts/identity.mjs](scripts/identity.mjs). Ru
 - [Explore monthly returns](https://codejedix.github.io/quorum-quantumx/#view=performance&p=final). Pick a calendar cell to see the month’s account change and each position closed within it.
 - [Compare 200 extra histories](https://codejedix.github.io/quorum-quantumx/#view=evidence&p=final). Switch the histogram between net return, double cost and drawdown. Select an interval for an exact count or download the paired results.
 - [Verify the ledger](https://codejedix.github.io/quorum-quantumx/#view=audit&p=final). The browser checks position values, cash, final balances, fees, fill timing and monthly totals.
-- Watch the captioned walkthrough from the guide or footer. The offline bundle includes the video, both PDFs, all data and fonts.
+- Select **Watch demo** in the guide or footer for the 81-second walkthrough. The [video](docs/demo.mp4) includes AI-generated English narration and optional [captions](public/demo.vtt). The offline bundle includes the video, both PDFs, all data and fonts.
 
 ![Results for 200 additional synthetic histories](docs/evidence.png)
 
@@ -101,5 +101,5 @@ Run `python -m study.replications --check` to verify the full follow-up against 
 
 ## Credits and boundaries
 
-An AI-assisted QuantumX project. OpenAI Codex contributed planning, implementation, tests, reporting and deployment. The previous AEGIS project inspired the recovery question and replay concept. No prior AEGIS code was copied. Read the [one-page design and AI log](public/design.pdf) for corrections, omissions and limits. This repository is an educational simulation, with no connection to a broker.
+An AI-assisted QuantumX project. OpenAI Codex contributed planning, implementation, tests, reporting and deployment. Codex also scripted and edited the demo. OpenAI Sound generated the English narration. The previous AEGIS project inspired the recovery question and replay concept. No prior AEGIS code was copied. Read the [one-page design and AI log](public/design.pdf) for corrections, omissions and limits. This repository is an educational simulation, with no connection to a broker.
 

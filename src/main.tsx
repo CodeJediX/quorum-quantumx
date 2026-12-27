@@ -732,13 +732,14 @@ function App() {
             <video
               autoPlay
               controls
-              muted
               playsInline
               src={import.meta.env.DEV ? "./docs/demo.mp4" : "./demo.mp4"}
-              aria-label="Captioned app walkthrough"
-            ></video>
+              aria-label="QUORUM walkthrough with AI narration"
+            >
+              <track kind="captions" src="./demo.vtt" srcLang="en" label="English" />
+            </video>
             <p>
-              Silent, captioned walkthrough ·{" "}
+              AI narration and English captions ·{" "}
               <a
                 className="text"
                 href={import.meta.env.DEV ? "./docs/demo.mp4" : "./demo.mp4"}
@@ -793,7 +794,7 @@ function App() {
             </p>
             <button className="text movieLink" onClick={() => setHelp(5)}>
               <Play />
-              Watch the captioned walkthrough
+              Watch the narrated walkthrough
             </button>
             <button className="primary" onClick={example}>
               <Clock3 />
