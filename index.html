@@ -10,10 +10,359 @@
     />
     <link rel="icon" href="./quorum.svg" />
     <title>QUORUM · QuantumX</title>
-    <script type="module" crossorigin src="./assets/index-SbnRzmla.js"></script>
-    <link rel="stylesheet" crossorigin href="./assets/index-CC2leJmS.css">
-  </head>
+    <script type="module" crossorigin src="./assets/index-BvM1poJW.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-iZY8QvOz.css">
+  <style>#qx-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  overflow: hidden;
+  color: #f5f5ff;
+  background: radial-gradient(
+    ellipse at 50% 41%,
+    #191733 0%,
+    #0c0e1c 40%,
+    #090b12 78%
+  );
+  font-family: system-ui, sans-serif;
+  transition:
+    opacity 0.32s ease,
+    visibility 0.32s;
+}
+#qx-intro[hidden] {
+  display: none;
+}
+#qx-intro.qx-out {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+#qx-intro.qx-out .qx-retry {
+  display: none;
+}
+.qx-stage,
+.qx-stage:before {
+  position: absolute;
+  inset: 0;
+}
+.qx-stage:before {
+  content: "";
+  background: radial-gradient(#9a90f83d 0.7px, transparent 0.95px) 50% 50% /
+    27px 27px;
+  mask-image: radial-gradient(
+    ellipse at center,
+    #0005,
+    #000 40%,
+    transparent 80%
+  );
+}
+.qx-waves {
+  position: absolute;
+  top: 42%;
+  left: -4%;
+  width: 108%;
+  height: min(38vw, 46vh);
+  opacity: 0.34;
+  transform: translateY(-50%);
+  mask-image: linear-gradient(
+    to right,
+    #000 5%,
+    #0009 32%,
+    transparent 45%,
+    transparent 55%,
+    #0009 68%,
+    #000 95%
+  );
+}
+.qx-stage {
+  display: grid;
+  place-items: center;
+  padding-bottom: 6vh;
+}
+.qx-core {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.qx-dial {
+  width: clamp(185px, min(38vh, 65vw), 316px);
+  display: block;
+  overflow: visible;
+}
+.qx-name {
+  margin-top: 20px;
+  width: clamp(184px, min(32vh, 54vw), 253px);
+}
+.qx-byline {
+  font-size: 11px;
+  font-weight: 600;
+  color: #abaac4;
+  letter-spacing: 0.36em;
+  margin: 16px 0 0 0.36em;
+}
+.qx-byline span {
+  color: #6aefd2;
+}
+.qx-loop,
+.qx-tail,
+.qx-star {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.qx-star {
+  fill: #78efdb;
+  filter: drop-shadow(0 0 5px #5bfad9);
+}
+.qx-progress {
+  position: absolute;
+  bottom: 8.5%;
+  left: 50%;
+  transform: translateX(-50%);
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  color: #b2b5cc;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+.qx-progress div {
+  width: 160px;
+  height: 2px;
+  overflow: hidden;
+  background: #2b2d45;
+  border-radius: 4px;
+}
+.qx-progress i {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #aa85ff, #61f1ce);
+}
+.qx-retry {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: #d2c8ff;
+  visibility: hidden;
+  animation: qx-appear 0s 12s forwards;
+  white-space: nowrap;
+}
+@keyframes qx-appear {
+  to {
+    visibility: visible;
+  }
+}
+@media (max-width: 640px) {
+  .qx-waves {
+    width: 150%;
+    left: -25%;
+    height: 26vh;
+  }
+  .qx-byline {
+    font-size: 10px;
+  }
+}
+@media (max-height: 500px) {
+  .qx-dial {
+    width: 42vh;
+  }
+  .qx-name {
+    width: 40vh;
+    margin-top: 0;
+  }
+  .qx-stage {
+    padding-bottom: 16vh;
+  }
+  .qx-progress {
+    bottom: 7%;
+    gap: 6px;
+  }
+  .qx-byline {
+    margin-top: 9px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qx-waves {
+    animation: qx-rise 1.35s ease-out both;
+  }
+  .qx-waves g {
+    animation: qx-flow 6s ease-in-out infinite alternate;
+  }
+  .qx-loop {
+    animation: qx-draw 0.74s cubic-bezier(0.22, 0.82, 0.21, 1) both;
+  }
+  .qx-tail {
+    animation: qx-join 0.52s 0.35s cubic-bezier(0.2, 0.95, 0.4, 1.25) both;
+  }
+  .qx-name,
+  .qx-byline {
+    animation: qx-reveal 0.58s 0.43s ease-out backwards;
+  }
+  .qx-byline {
+    animation-delay: 0.6s;
+  }
+  .qx-ticks {
+    animation: qx-spin 36s linear infinite reverse;
+  }
+  .qx-spinner {
+    animation: qx-spin 2.4s linear infinite;
+  }
+  .qx-star {
+    animation: qx-glow 2.4s ease both infinite;
+    animation-delay: calc(var(--order) * 0.48s);
+  }
+  .qx-progress i {
+    animation: qx-scan 1.7s ease-in-out infinite;
+  }
+  #qx-intro.qx-ready .qx-progress i {
+    animation: none;
+  }
+  #qx-intro.qx-out .qx-core {
+    transition: transform 0.32s;
+    transform: scale(1.04);
+  }
+}
+@keyframes qx-draw {
+  from {
+    opacity: 0;
+    transform: rotate(-112deg) scale(0.48);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes qx-join {
+  from {
+    opacity: 0;
+    transform: translate(-22px, -26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes qx-reveal {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes qx-rise {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.34;
+  }
+}
+@keyframes qx-glow {
+  0%,
+  100% {
+    opacity: 0.52;
+    transform: scale(0.82);
+  }
+  9% {
+    opacity: 1;
+    transform: scale(1.5);
+  }
+  40% {
+    opacity: 0.76;
+    transform: scale(1);
+  }
+}
+@keyframes qx-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes qx-flow {
+  from {
+    transform: translateX(-2%) scaleY(0.95);
+  }
+  to {
+    transform: translateX(2%) scaleY(1.1);
+  }
+}
+@keyframes qx-scan {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #qx-intro {
+    transition: none;
+  }
+  .qx-spinner {
+    display: none;
+  }
+}
+</style></head>
   <body style="margin: 0; background: #0c0e14; color: white">
-    <div id="root"></div>
+    <div id="qx-intro" role="status" aria-label="Loading QUORUM">
+  <div class="qx-stage" aria-hidden="true">
+    <svg class="qx-waves" viewBox="0 0 1440 440" preserveAspectRatio="none" fill="none" stroke="url(#qx-pulse)" stroke-width="1">
+      <defs><linearGradient id="qx-pulse"><stop stop-color="#8e55ff"/><stop offset=".29" stop-color="#af95ff"/><stop offset=".48" stop-color="#b294ff" stop-opacity="0"/><stop offset=".54" stop-color="#66e9da" stop-opacity="0"/><stop offset=".72" stop-color="#60fce3"/><stop offset="1" stop-color="#009fbd"/></linearGradient></defs>
+      <g><path d="M-50 180 C250 -45 310 525 675 200 C930 60 1060 -16 1490 240" /><path d="M-50 184.5 C250 -31.950000000000003 310 514.65 675 201.35 C930 68.55 1060 -1.1500000000000004 1490 236.4" /><path d="M-50 189 C250 -18.900000000000002 310 504.3 675 202.7 C930 77.1 1060 13.7 1490 232.8" /><path d="M-50 193.5 C250 -5.850000000000001 310 493.95 675 204.05 C930 85.65 1060 28.549999999999997 1490 229.2" /><path d="M-50 198 C250 7.199999999999996 310 483.6 675 205.4 C930 94.19999999999999 1060 43.4 1490 225.6" /><path d="M-50 202.5 C250 20.25 310 473.25 675 206.75 C930 102.75 1060 58.25 1490 222" /><path d="M-50 207 C250 33.3 310 462.9 675 208.1 C930 111.3 1060 73.1 1490 218.4" /><path d="M-50 211.5 C250 46.349999999999994 310 452.55 675 209.45 C930 119.85 1060 87.94999999999999 1490 214.8" /><path d="M-50 216 C250 59.39999999999999 310 442.2 675 210.8 C930 128.39999999999998 1060 102.8 1490 211.2" /><path d="M-50 220.5 C250 72.45 310 431.85 675 212.15 C930 136.95 1060 117.65 1490 207.6" /><path d="M-50 225 C250 85.5 310 421.5 675 213.5 C930 145.5 1060 132.5 1490 204" /><path d="M-50 229.5 C250 98.54999999999998 310 411.15 675 214.85 C930 154.05 1060 147.35 1490 200.4" /><path d="M-50 234 C250 111.6 310 400.8 675 216.2 C930 162.6 1060 162.2 1490 196.8" /><path d="M-50 238.5 C250 124.65 310 390.45000000000005 675 217.55 C930 171.14999999999998 1060 177.04999999999998 1490 193.2" /><path d="M-50 243 C250 137.7 310 380.1 675 218.9 C930 179.7 1060 191.89999999999998 1490 189.6" /><path d="M-50 247.5 C250 150.75 310 369.75 675 220.25 C930 188.25 1060 206.75 1490 186" /><path d="M-50 252 C250 163.79999999999998 310 359.4 675 221.6 C930 196.79999999999998 1060 221.6 1490 182.4" /><path d="M-50 256.5 C250 176.85 310 349.05 675 222.95 C930 205.35 1060 236.45 1490 178.8" /><path d="M-50 261 C250 189.9 310 338.70000000000005 675 224.3 C930 213.9 1060 251.3 1490 175.2" /><path d="M-50 265.5 C250 202.95 310 328.35 675 225.65 C930 222.45 1060 266.15 1490 171.6" /><path d="M-50 270 C250 216 310 318 675 227 C930 231 1060 281 1490 168" /><path d="M-50 274.5 C250 229.05 310 307.65 675 228.35 C930 239.54999999999998 1060 295.84999999999997 1490 164.39999999999998" /></g>
+    </svg>
+    <div class="qx-core">
+      <svg class="qx-dial" viewBox="-160 -160 320 320" fill="none">
+        <defs>
+          <linearGradient id="qx-light"><stop stop-color="#af91ff" stop-opacity="0"/><stop offset="1" stop-color="#c1a7ff"/></linearGradient>
+        </defs>
+        <circle r="148" stroke="#a7aeff" stroke-opacity=".08"/>
+        <circle r="108" stroke="#a7aeff" stroke-opacity=".26"/>
+        <circle r="94" stroke="#a7aeff" stroke-opacity=".15" stroke-dasharray="1 7"/>
+        <g class="qx-ticks" stroke="#c1adff" stroke-opacity=".46" stroke-width="1.4"><path d="M0 -134v10" transform="rotate(0)"/><path d="M0 -134v3" transform="rotate(6)"/><path d="M0 -134v3" transform="rotate(12)"/><path d="M0 -134v6" transform="rotate(18)"/><path d="M0 -134v3" transform="rotate(24)"/><path d="M0 -134v3" transform="rotate(30)"/><path d="M0 -134v6" transform="rotate(36)"/><path d="M0 -134v3" transform="rotate(42)"/><path d="M0 -134v3" transform="rotate(48)"/><path d="M0 -134v6" transform="rotate(54)"/><path d="M0 -134v3" transform="rotate(60)"/><path d="M0 -134v3" transform="rotate(66)"/><path d="M0 -134v10" transform="rotate(72)"/><path d="M0 -134v3" transform="rotate(78)"/><path d="M0 -134v3" transform="rotate(84)"/><path d="M0 -134v6" transform="rotate(90)"/><path d="M0 -134v3" transform="rotate(96)"/><path d="M0 -134v3" transform="rotate(102)"/><path d="M0 -134v6" transform="rotate(108)"/><path d="M0 -134v3" transform="rotate(114)"/><path d="M0 -134v3" transform="rotate(120)"/><path d="M0 -134v6" transform="rotate(126)"/><path d="M0 -134v3" transform="rotate(132)"/><path d="M0 -134v3" transform="rotate(138)"/><path d="M0 -134v10" transform="rotate(144)"/><path d="M0 -134v3" transform="rotate(150)"/><path d="M0 -134v3" transform="rotate(156)"/><path d="M0 -134v6" transform="rotate(162)"/><path d="M0 -134v3" transform="rotate(168)"/><path d="M0 -134v3" transform="rotate(174)"/><path d="M0 -134v6" transform="rotate(180)"/><path d="M0 -134v3" transform="rotate(186)"/><path d="M0 -134v3" transform="rotate(192)"/><path d="M0 -134v6" transform="rotate(198)"/><path d="M0 -134v3" transform="rotate(204)"/><path d="M0 -134v3" transform="rotate(210)"/><path d="M0 -134v10" transform="rotate(216)"/><path d="M0 -134v3" transform="rotate(222)"/><path d="M0 -134v3" transform="rotate(228)"/><path d="M0 -134v6" transform="rotate(234)"/><path d="M0 -134v3" transform="rotate(240)"/><path d="M0 -134v3" transform="rotate(246)"/><path d="M0 -134v6" transform="rotate(252)"/><path d="M0 -134v3" transform="rotate(258)"/><path d="M0 -134v3" transform="rotate(264)"/><path d="M0 -134v6" transform="rotate(270)"/><path d="M0 -134v3" transform="rotate(276)"/><path d="M0 -134v3" transform="rotate(282)"/><path d="M0 -134v10" transform="rotate(288)"/><path d="M0 -134v3" transform="rotate(294)"/><path d="M0 -134v3" transform="rotate(300)"/><path d="M0 -134v6" transform="rotate(306)"/><path d="M0 -134v3" transform="rotate(312)"/><path d="M0 -134v3" transform="rotate(318)"/><path d="M0 -134v6" transform="rotate(324)"/><path d="M0 -134v3" transform="rotate(330)"/><path d="M0 -134v3" transform="rotate(336)"/><path d="M0 -134v6" transform="rotate(342)"/><path d="M0 -134v3" transform="rotate(348)"/><path d="M0 -134v3" transform="rotate(354)"/></g>
+        <g class="qx-spinner">
+          <path d="M-108 0A108 108 0 0 1 0 -108" stroke="url(#qx-light)" stroke-width="2"/>
+          <circle cy="-108" r="2.6" fill="white"/>
+        </g>
+        <g transform="rotate(0)"><circle class="qx-star" style="--order:0" cy="-108" r="3.1"/></g><g transform="rotate(72)"><circle class="qx-star" style="--order:1" cy="-108" r="3.1"/></g><g transform="rotate(144)"><circle class="qx-star" style="--order:2" cy="-108" r="3.1"/></g><g transform="rotate(216)"><circle class="qx-star" style="--order:3" cy="-108" r="3.1"/></g><g transform="rotate(288)"><circle class="qx-star" style="--order:4" cy="-108" r="3.1"/></g>
+        <g transform="translate(-58 -55) scale(.92)"><defs>
+  <linearGradient id="loop" gradientUnits="userSpaceOnUse" x1="24" y1="10" x2="90" y2="110">
+    <stop stop-color="#dfd4ff"/><stop offset=".46" stop-color="#b699ff"/><stop offset="1" stop-color="#7141ee"/>
+  </linearGradient>
+  <linearGradient id="fold" gradientUnits="userSpaceOnUse" x1="93" y1="19" x2="88" y2="87">
+    <stop stop-color="#c2a9ff"/><stop offset="1" stop-color="#7041e1"/>
+  </linearGradient>
+  <linearGradient id="tail" gradientUnits="userSpaceOnUse" x1="54" y1="61" x2="120" y2="115">
+    <stop stop-color="#bdffe7"/><stop offset=".48" stop-color="#55f1c4"/><stop offset="1" stop-color="#18bbab"/>
+  </linearGradient>
+</defs>
+<g class="qx-loop">
+  <path fill="url(#loop)" d="M105 90C111.6 81.3 115 70.9 115 59C115 28.6 90.4 4 60 4S5 28.6 5 59S29.6 114 60 114Q70.7 114 82 109.5L64.3 90.3Q62.1 90.6 60 90.6A31.6 31.6 0 1 1 89.6 70.2Z"/>
+  <path fill="url(#fold)" d="M30 13C38 7.3 49.1 4 60 4C90.4 4 115 28.6 115 59C115 70.9 111.6 81.3 105 90L89.6 70.2C98 30 67 1 30 13Z"/>
+</g>
+<path class="qx-tail" fill="url(#tail)" d="M48 58H74L125 116H99Z"/></g>
+      </svg>
+      <svg class="qx-name" viewBox="0 0 491 64"><g fill="currentColor" fill-rule="evenodd">
+<path d="M31 0H41Q70 0 70 29V33Q70 43 65 49L52.6 35.5Q53 34 53 30Q53 15 40 15H30Q17 15 17 30V34Q17 49 31 49H34L48 63Q44 64 40 64H31Q0 64 0 34V30Q0 0 31 0ZM30 32H46L76 64H60Z"/>
+<path transform="translate(87)" d="M0 1H17V36Q17 49 30 49H36Q49 49 49 36V1H66V37Q66 64 37 64H29Q0 64 0 37Z"/>
+<path transform="translate(166)" d="M30 0H41Q71 0 71 30V34Q71 64 41 64H30Q0 64 0 34V30Q0 0 30 0ZM30 15Q17 15 17 30V34Q17 49 30 49H41Q54 49 54 34V30Q54 15 41 15Z"/>
+<path transform="translate(251)" d="M0 1H41Q65 1 65 23Q65 38 52 43L69 63H48L25 34H40Q48 34 48 25Q48 16 40 16H17V63H0Z"/>
+<path transform="translate(330)" d="M0 1H17V36Q17 49 30 49H36Q49 49 49 36V1H66V37Q66 64 37 64H29Q0 64 0 37Z"/>
+<path transform="translate(411)" d="M0 63V1H19L40 34L61 1H80V63H63V26L44 55H36L17 26V63Z"/>
+</g></svg>
+      <div class="qx-byline">BY QUANTUM<span>X</span></div>
+    </div>
+  </div>
+  <div class="qx-progress" aria-hidden="true"><div><i></i></div><span>Opening QUORUM</span></div>
+  <a class="qx-retry" href="">Taking too long? Reload</a>
+</div>
+
+    <noscript>Enable JavaScript to use QUORUM.<style>#qx-intro{display:none}</style></noscript>
+    <div id="root" inert></div>
   </body>
 </html>
