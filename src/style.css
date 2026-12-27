@@ -874,7 +874,8 @@ dialog::backdrop {
     gap: 6px;
   }
   .brand img {
-    width: 29px;
+    width: 142px;
+    height: auto;
   }
   .utilities {
     gap: 11px;
@@ -1104,5 +1105,26 @@ dialog::backdrop {
       opacity: 1;
       transform: none;
     }
+  }
+}
+
+.brand img {
+  display: block;
+  max-width: 100%;
+}
+.brand:hover img {
+  filter: brightness(1.12);
+}
+footer div {
+  flex-wrap: wrap;
+}
+@media (max-width: 390px) {
+  .brand img {
+    width: 128px;
+  }
+}
+@media (min-width: 941px) and (max-width: 1020px) {
+  .brand img {
+    width: 148px;
   }
 }

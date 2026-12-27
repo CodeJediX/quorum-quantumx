@@ -1,5 +1,7 @@
 # QUORUM by QuantumX
 
+![QUORUM symbol and custom lettering](docs/quorum.png)
+
 **Five votes. One decision. Every reason on record.**
 
 [Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the 80-second demo](docs/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
@@ -7,6 +9,14 @@
 ![QUORUM decision replay on a simulated December session](docs/replay.png)
 
 QUORUM is a classroom experiment for Dumroo Problem 1. It follows a single fictional stock over a fixed synthetic US market calendar. A Python study computes every result offline. A React and TypeScript viewer lets you question the results without changing the original run. There are no accounts, real securities, order connections or live prices.
+
+## Visual identity
+
+Use **Replay intro** in the footer to show the five lights and the animated Q again. The intro is inline, works offline and honors reduced motion. A tap or Escape dismisses the animation once data is available. Ordinary navigation skips it.
+
+[Download the logo kit](https://github.com/CodeJediX/quorum-quantumx/releases/download/v2.1.0/QUORUM-Brand.zip) · [Symbol](public/quorum.svg) · [Dark background](public/quorum-logo.svg) · [Light background](public/quorum-ink.svg)
+
+The original SVG geometry is in [scripts/identity.mjs](scripts/identity.mjs). Run `npm run identity` after editing it. The Vite plugin uses the same paths in [the intro](src/intro.html). Motion is defined in [intro.css](src/intro.css). OpenAI Codex also created the vector artwork, animation and exports for this update.
 
 ## New in 2.0
 

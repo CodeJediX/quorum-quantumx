@@ -49,6 +49,21 @@ async function main() {
     await p.goto(base, { timeout: 90000 });
     await p.locator(".decision").waitFor();
     await p.evaluate(() => document.fonts.ready);
+    await p.locator("#qx-intro").waitFor({ state: "hidden" });
+    assert(
+      await p
+        .locator(".brand img")
+        .evaluate((el) => el.complete && el.naturalWidth > 0),
+    );
+    assert(await p.locator("#root").evaluate((el) => !el.inert));
+    await p.emulateMedia({ reducedMotion: "no-preference" });
+    await p.getByRole("button", { name: "Replay intro" }).click();
+    await p.locator("#qx-intro").waitFor();
+    assert.equal(await p.locator(".qx-star").count(), 5);
+    await p.keyboard.press("Escape");
+    await p.locator("#qx-intro").waitFor({ state: "hidden" });
+    await p.emulateMedia({ reducedMotion: "reduce" });
+    await p.evaluate(() => window.scrollTo(0, 0));
     const shot = async (name, fullPage = false) => {
       if (process.env.SHOTS)
         await p.screenshot({

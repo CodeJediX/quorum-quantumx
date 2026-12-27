@@ -1,3 +1,4 @@
+import { ready, replayIntro } from "./intro";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -122,10 +123,14 @@ function App() {
         );
         seek(saved >= 0 ? saved : Math.max(0, example));
         setStudy(s);
+        ready();
         initial.delete("d");
       })
       .catch(() => {
-        if (!canceled) setError(true);
+        if (!canceled) {
+          ready(true);
+          setError(true);
+        }
       });
     return () => {
       canceled = true;
@@ -297,8 +302,7 @@ function App() {
       <header>
         <div className="bar">
           <button className="brand" onClick={() => navigate(0)}>
-            <img width="36" src="./quorum.svg" alt="" />
-            QUORUM
+            <img width="174" height="35" src="./quorum-logo.svg" alt="QUORUM" />
           </button>
           <nav>
             {icons.map((Icon, n) => (
@@ -669,10 +673,18 @@ function App() {
         )}
         <footer>
           <span>
-            QUANTUMX 2.0 &nbsp; / &nbsp; Fictional data · Educational simulation
+            QUANTUMX 2.1 &nbsp; / &nbsp; Fictional data · Educational simulation
             only
           </span>
           <div>
+            <button
+              onClick={() => {
+                run(false);
+                replayIntro();
+              }}
+            >
+              <RotateCcw /> Replay intro
+            </button>
             <button onClick={() => show(5)}>
               <Play />
               Watch demo
