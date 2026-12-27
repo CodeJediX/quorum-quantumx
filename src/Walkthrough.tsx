@@ -69,7 +69,8 @@ export function Walkthrough() {
       </video>
       <p>
         AI narration and English captions ·{" "}
-        <a className="text" href={url} download>Download MP4</a>
+        <a className="text" href={url} download>Download MP4</a>{" · "}
+        <a className="text" href="https://youtu.be/edIv4YOz38I" target="_blank" rel="noreferrer">Full tour on YouTube ↗</a>
       </p>
     </>
   );

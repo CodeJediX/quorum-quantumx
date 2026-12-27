@@ -674,7 +674,7 @@ function App() {
         )}
         <footer>
           <span>
-            QUANTUMX 2.2 &nbsp; / &nbsp; Fictional data · Educational simulation
+            QUANTUMX 2.3 &nbsp; / &nbsp; Fictional data · Educational simulation
             only
           </span>
           <div>
@@ -686,6 +686,8 @@ function App() {
             >
               <RotateCcw /> Replay intro
             </button>
+            <a className="text" href="https://youtu.be/edIv4YOz38I" target="_blank" rel="noreferrer">YouTube ↗</a>
+            <a className="text" href="https://github.com/CodeJediX/quorum-quantumx/releases/download/v2.3.0/QUORUM-Android.apk">Android APK</a>
             <button onClick={() => show(5)}>
               <Play />
               Watch demo

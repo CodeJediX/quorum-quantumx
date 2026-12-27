@@ -4,11 +4,19 @@
 
 **Five votes. One decision. Every reason on record.**
 
-[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Full website walkthrough](https://codejedix.github.io/quorum-quantumx/walkthrough.mp4) · [81-second highlights](https://codejedix.github.io/quorum-quantumx/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
+[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch on YouTube](https://youtu.be/edIv4YOz38I) · [Android APK](https://github.com/CodeJediX/quorum-quantumx/releases/download/v2.3.0/QUORUM-Android.apk) · [81-second highlights](https://codejedix.github.io/quorum-quantumx/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
 
 ![QUORUM decision replay on a simulated December session](docs/replay.png)
 
 QUORUM is a classroom experiment for Dumroo Problem 1. It follows a single fictional stock over a fixed synthetic US market calendar. A Python study computes every result offline. A React and TypeScript viewer lets you question the results without changing the original run. There are no accounts, real securities, order connections or live prices.
+
+## Native Android app
+
+[Download the signed Android APK](https://github.com/CodeJediX/quorum-quantumx/releases/download/v2.3.0/QUORUM-Android.apk) · [Build from source](android/README.md)
+
+Replay the fictional study on Android 8.0 or later. Drag across a chart, star a date and share a link to that session. The three study periods, 200 extra histories, both narrated videos and the reports are bundled for offline use. Codex assisted with the native app and its build scripts.
+
+[![QUORUM walkthrough on YouTube](docs/tour-cover.jpg)](https://youtu.be/edIv4YOz38I)
 
 ## Follow a decision through the website
 

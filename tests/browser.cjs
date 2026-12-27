@@ -171,6 +171,8 @@ async function main() {
     await click("Play replay");
     await p.waitForTimeout(1300);
     await click("Pause replay");
+    assert.equal(await p.getByText("YouTube ↗", { exact: true }).getAttribute("href"), "https://youtu.be/edIv4YOz38I");
+    assert.match(await p.getByText("Android APK").getAttribute("href"), /QUORUM-Android.apk$/);
     await click("Watch demo");
     await p.waitForFunction(
       () => document.querySelector("video")?.readyState >= 1,
