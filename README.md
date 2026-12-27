@@ -4,11 +4,32 @@
 
 **Five votes. One decision. Every reason on record.**
 
-[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Watch the narrated demo](https://codejedix.github.io/quorum-quantumx/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
+[Open the simulation](https://codejedix.github.io/quorum-quantumx/) · [Full website walkthrough](https://codejedix.github.io/quorum-quantumx/walkthrough.mp4) · [81-second highlights](https://codejedix.github.io/quorum-quantumx/demo.mp4) · [Try the flip test](https://codejedix.github.io/quorum-quantumx/#view=lab&p=final&d=2025-12-04&mute=Trend) · [Read the study](public/report.pdf) · [Design and AI disclosure](public/design.pdf)
 
 ![QUORUM decision replay on a simulated December session](docs/replay.png)
 
 QUORUM is a classroom experiment for Dumroo Problem 1. It follows a single fictional stock over a fixed synthetic US market calendar. A Python study computes every result offline. A React and TypeScript viewer lets you question the results without changing the original run. There are no accounts, real securities, order connections or live prices.
+
+## Follow a decision through the website
+
+Choose **Watch demo** in the footer. The four-minute tour shows the site in use with AI narration, English captions and a chapter menu. Switch to **Highlights** for the shorter video. Both are included offline.
+
+| Time | What to follow |
+| --- | --- |
+| 0:00 | Open the guide and choose a deciding vote. |
+| 0:20 | Change periods, inspect the chart and play the simulation. |
+| 0:40 | Open each of the five factor rules. |
+| 1:00 | Compare the decision date with the fill date. |
+| 1:20 | Mute one vote and compare the full-period experiments. |
+| 1:40 | Inspect the account, drawdown and double-cost views. |
+| 2:00 | Select a month, inspect positions and export a report. |
+| 2:20 | Trace the largest loss and replay a timeline step. |
+| 2:40 | Inspect the distribution across 200 additional histories. |
+| 3:00 | Interpret the counts and download the runs. |
+| 3:20 | Filter the ledger and find the checks and documentation. |
+| 3:40 | Reopen the selected day and copy its link. |
+
+[Full video](docs/walkthrough.mp4) · [English captions](public/walkthrough.vtt)
 
 ## Visual identity
 
@@ -24,7 +45,7 @@ The original SVG geometry is in [scripts/identity.mjs](scripts/identity.mjs). Ru
 - [Explore monthly returns](https://codejedix.github.io/quorum-quantumx/#view=performance&p=final). Pick a calendar cell to see the month’s account change and each position closed within it.
 - [Compare 200 extra histories](https://codejedix.github.io/quorum-quantumx/#view=evidence&p=final). Switch the histogram between net return, double cost and drawdown. Select an interval for an exact count or download the paired results.
 - [Verify the ledger](https://codejedix.github.io/quorum-quantumx/#view=audit&p=final). The browser checks position values, cash, final balances, fees, fill timing and monthly totals.
-- Select **Watch demo** in the guide or footer for the 81-second walkthrough. The [video](docs/demo.mp4) includes AI-generated English narration and optional [captions](public/demo.vtt). The offline bundle includes the video, both PDFs, all data and fonts.
+- Choose **Highlights** inside the video player for the 81-second overview. The [video](docs/demo.mp4) includes AI-generated English narration and optional [captions](public/demo.vtt). The offline bundle includes the video, both PDFs, all data and fonts.
 
 ![Results for 200 additional synthetic histories](docs/evidence.png)
 

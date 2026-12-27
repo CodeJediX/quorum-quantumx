@@ -481,3 +481,20 @@ dialog.movie {
     gap: 6px;
   }
 }
+
+.movie-tools {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.movie-tools select { max-width: 100%; cursor: pointer; }
+.movie-tools .switch button { font-size: 13px; white-space: nowrap; }
+.movie video { max-height: min(62vh, calc(100dvh - 222px)); min-height: 160px; }
+@media (max-width: 520px) {
+  dialog.movie { padding: 13px; }
+  .movie-tools select, .movie-tools .switch { width: 100%; }
+  .movie-tools .switch button { font-size: 12px; flex: 1; padding-inline: 6px; }
+}

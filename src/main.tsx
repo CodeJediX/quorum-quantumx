@@ -1,3 +1,4 @@
+import { Walkthrough } from "./Walkthrough";
 import { ready, replayIntro } from "./intro";
 import React, { useState, useEffect, useRef } from "react";
 import { createRoot } from "react-dom/client";
@@ -673,7 +674,7 @@ function App() {
         )}
         <footer>
           <span>
-            QUANTUMX 2.1 &nbsp; / &nbsp; Fictional data · Educational simulation
+            QUANTUMX 2.2 &nbsp; / &nbsp; Fictional data · Educational simulation
             only
           </span>
           <div>
@@ -728,27 +729,7 @@ function App() {
           </button>
         </div>
         {help === 5 ? (
-          <>
-            <video
-              autoPlay
-              controls
-              playsInline
-              src={import.meta.env.DEV ? "./docs/demo.mp4" : "./demo.mp4"}
-              aria-label="QUORUM walkthrough with AI narration"
-            >
-              <track kind="captions" src="./demo.vtt" srcLang="en" label="English" />
-            </video>
-            <p>
-              AI narration and English captions ·{" "}
-              <a
-                className="text"
-                href={import.meta.env.DEV ? "./docs/demo.mp4" : "./demo.mp4"}
-                download
-              >
-                Download MP4
-              </a>
-            </p>
-          </>
+          <Walkthrough />
         ) : help >= 0 ? (
           <>
             <p>{rules[help]}</p>

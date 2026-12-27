@@ -7,3 +7,4 @@ for (const id of ["final", "validation", "development", "replications"]) {
 }
 
 copyFileSync("docs/demo.mp4", "dist/demo.mp4");
+copyFileSync("docs/walkthrough.mp4", "dist/walkthrough.mp4");

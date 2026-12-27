@@ -27,6 +27,24 @@ const server = createServer((req, res) => {
     "Content-Type",
     types[path.split(".").at(-1)] || "application/octet-stream",
   );
+  const size = fs.statSync(path).size;
+  const range = /^bytes=(\d+)-(\d*)$/.exec(req.headers.range || "");
+  res.setHeader("Accept-Ranges", "bytes");
+  if (range) {
+    const start = Number(range[1]);
+    const end = Math.min(range[2] ? Number(range[2]) : size - 1, size - 1);
+    if (start > end) {
+      res.writeHead(416, { "Content-Range": "bytes */" + size }).end();
+      return;
+    }
+    res.writeHead(206, {
+      "Content-Range": `bytes ${start}-${end}/${size}`,
+      "Content-Length": end - start + 1,
+    });
+    fs.createReadStream(path, { start, end }).pipe(res);
+    return;
+  }
+  res.setHeader("Content-Length", size);
   fs.createReadStream(path).pipe(res);
 });
 async function main() {
@@ -160,14 +178,32 @@ async function main() {
       { timeout: 60000 },
     );
     const player = p.locator("video");
-    assert(await player.evaluate((v) => v.duration > 80 && !v.muted));
+    assert(await player.evaluate((v) => Math.abs(v.duration - 240) < 0.2 && !v.muted));
     await player.evaluate((v) => {
       v.querySelector("track").track.mode = "showing";
     });
     await p.waitForFunction(() => {
       const v = document.querySelector("video");
-      return v.currentTime > 0.2 && v.querySelector("track").track.cues?.length >= 25;
+      return v.currentTime > 0.2 && v.querySelector("track").track.cues?.length >= 48;
     }, null, { timeout: 30000 });
+    await p.getByLabel("Jump to chapter").selectOption("10");
+    await p.waitForFunction(() => {
+      const v = document.querySelector("video");
+      return v.currentTime >= 200 && !v.seeking && v.readyState >= 2;
+    }, null, { timeout: 45000 });
+    await shot("tour-desktop");
+    await p.setViewportSize({ width: 375, height: 812 });
+    await p.waitForTimeout(220);
+    await shot("tour-phone");
+    assert(await p.locator("dialog.movie").evaluate(el => el.scrollWidth <= el.clientWidth));
+    await p.setViewportSize({ width: 1440, height: 960 });
+    await click("Highlights · 1:21");
+    await p.waitForFunction(() => {
+      const v = document.querySelector("video");
+      return v.duration > 80 && v.duration < 82 && !v.muted;
+    });
+    await click("Full tour · 4:00");
+    await p.waitForFunction(() => document.querySelector("video").duration > 239);
     await click("Close guide");
     await click("Study guide");
     await click("Show a deciding vote");

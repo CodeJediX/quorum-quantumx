@@ -1,0 +1,236 @@
+WEBVTT
+
+1
+00:00:00.100 --> 00:00:04.890 line:8%
+Welcome to QUORUM, a simulation by QuantumX.
+
+2
+00:00:05.100 --> 00:00:09.890 line:8%
+We're going to follow one decision about
+a fictional company called Lumen Systems.
+
+3
+00:00:10.100 --> 00:00:14.890 line:8%
+Open the study guide for the rules,
+then choose Show a deciding vote.
+
+4
+00:00:15.100 --> 00:00:19.040 line:8%
+This takes us to December 4th, 2025.
+
+5
+00:00:20.100 --> 00:00:24.890 line:8%
+The study menu switches between development,
+validation, and the final test.
+
+6
+00:00:25.100 --> 00:00:29.890 line:8%
+Back in the final test, we can change
+how much history the chart shows.
+
+7
+00:00:30.100 --> 00:00:34.890 line:8%
+Switch to candles and point
+at a day to see its range.
+
+8
+00:00:35.100 --> 00:00:39.890 line:8%
+Press play to advance the clock.
+You can speed it up, or pause.
+
+9
+00:00:40.100 --> 00:00:44.890 line:8%
+Let's return to December fourth.
+Each of these five rows opens an explanation.
+
+10
+00:00:45.100 --> 00:00:49.890 line:8%
+Trend uses a 50-day average.
+Momentum checks the last five sessions.
+
+11
+00:00:50.100 --> 00:00:54.890 line:8%
+Volume checks participation. Close location tells
+us where the day finished within its range.
+
+12
+00:00:55.100 --> 00:00:59.890 line:8%
+Recovery counts how often prices
+bounced back after a decline.
+
+13
+00:01:00.100 --> 00:01:04.890 line:8%
+Here, three votes support entry.
+Watch what happens when we advance one day.
+
+14
+00:01:05.100 --> 00:01:09.890 line:8%
+The simulation records the entry at
+the next close, and charges a fee.
+
+15
+00:01:11.200 --> 00:01:14.890 line:8%
+Go back one session and open the flip test.
+
+16
+00:01:15.100 --> 00:01:19.890 line:8%
+With trend muted, only two votes remain in favor.
+The decision changes.
+
+17
+00:01:20.100 --> 00:01:24.890 line:8%
+Try a different vote, like momentum.
+Notice how the decision at the top responds.
+
+18
+00:01:25.100 --> 00:01:29.890 line:8%
+That first test keeps the starting position fixed.
+Now let's switch back to trend.
+
+19
+00:01:30.100 --> 00:01:34.890 line:8%
+Below, the lab repeats all three years
+without that vote. 205 decisions change.
+
+20
+00:01:35.100 --> 00:01:39.890 line:8%
+This table compares all five experiments,
+including fees in each result.
+
+21
+00:01:40.100 --> 00:01:44.890 line:8%
+On Performance, the account
+gained 1.27% over three years.
+
+22
+00:01:45.100 --> 00:01:49.890 line:8%
+The second line shows what happened
+if we held the stock throughout.
+
+23
+00:01:50.100 --> 00:01:54.890 line:8%
+Choose drawdown to see how far the
+account fell from its previous high.
+
+24
+00:01:55.100 --> 00:01:59.890 line:8%
+Now double the fees.
+That small profit turns into a loss.
+
+25
+00:02:00.100 --> 00:02:04.890 line:8%
+Further down, five positions lost more than 2%.
+We'll investigate one in a moment.
+
+26
+00:02:05.100 --> 00:02:09.890 line:8%
+First, select February of 2024 on the calendar.
+
+27
+00:02:10.100 --> 00:02:14.890 line:8%
+Here are the positions that closed that month.
+You can also replay the month.
+
+28
+00:02:15.100 --> 00:02:19.890 line:8%
+Closed trades shows the full list.
+Report exports the figures to a spreadsheet.
+
+29
+00:02:20.100 --> 00:02:24.890 line:8%
+Select Investigate Worst Loss. The timeline
+separates each decision from its actual fill.
+
+30
+00:02:25.100 --> 00:02:29.890 line:8%
+Four votes triggered this exit.
+The price could still move before the next close.
+
+31
+00:02:30.100 --> 00:02:34.890 line:8%
+After fees, the loss reached 3.43%.
+
+32
+00:02:35.100 --> 00:02:39.890 line:8%
+Compare a neighboring position, or
+select a step to replay that day.
+
+33
+00:02:40.100 --> 00:02:44.890 line:8%
+What if our original history was unusual?
+Open Evidence to compare 200 more simulations.
+
+34
+00:02:45.100 --> 00:02:49.890 line:8%
+Select a bar to see how many
+results fell inside that range.
+
+35
+00:02:50.100 --> 00:02:54.890 line:8%
+The purple marker shows the original result.
+Try the higher costs, then drawdown.
+
+36
+00:02:55.100 --> 00:02:58.760 line:8%
+On the right, we can see how
+often each signal helped.
+
+37
+00:03:00.100 --> 00:03:04.890 line:8%
+The original account never hit its 5% halt.
+48 other accounts did.
+
+38
+00:03:05.100 --> 00:03:09.890 line:8%
+These counts describe our simulated histories.
+They can't predict real market probabilities.
+
+39
+00:03:10.100 --> 00:03:14.890 line:8%
+Download the runs to check the
+numbers, then open the audit trail.
+
+40
+00:03:15.100 --> 00:03:19.890 line:8%
+Here, every row represents
+one day in the original test.
+
+41
+00:03:20.100 --> 00:03:24.890 line:8%
+Filter by decision, then type the
+date to find our December example.
+
+42
+00:03:25.100 --> 00:03:29.890 line:8%
+The ledger download gives you
+the full record for that period.
+
+43
+00:03:30.100 --> 00:03:34.890 line:8%
+Below it, six checks compare the balances,
+fees, and timing across the study.
+
+44
+00:03:35.100 --> 00:03:39.890 line:8%
+The final section links to the data,
+report, design notes, and source code.
+
+45
+00:03:40.100 --> 00:03:44.890 line:8%
+Select the December row, and we're back
+at the decision that started the tour.
+
+46
+00:03:45.100 --> 00:03:49.890 line:8%
+Use Copy link to share this
+exact session with someone else.
+
+47
+00:03:50.100 --> 00:03:54.890 line:8%
+Now they can ask two separate questions.
+Did that vote change the decision?
+
+48
+00:03:55.100 --> 00:03:59.890 line:8%
+And did it improve the overall result?
+Thanks for watching.
